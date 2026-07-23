@@ -1,0 +1,11 @@
+To develop an automated, deep learning-based screening system for Diabetic Retinopathy (DR) that classifies retinal fundus images into five clinically-graded severity levels — No DR, Mild, Moderate, Severe, and Proliferative DR — enabling faster, scalable, and consistent early detection of DR in settings where access to trained ophthalmologists is limited.
+
+Motivation: Diabetic Retinopathy is a leading cause of preventable blindness among working-age adults, yet timely diagnosis depends on manual screening by specialists — a bottleneck in rural and resource-constrained healthcare settings, as highlighted by Aravind Eye Hospital's APTOS initiative. This project aims to demonstrate that a transfer-learning-based CNN (EfficientNetB3), combined with domain-specific preprocessing and an ordinal-aware evaluation metric, can serve as a viable screening-assistance tool to help prioritize patients for specialist review, rather than replace clinical judgment.
+
+Objectives:
+
+1. Preprocess retinal fundus images to enhance clinically-relevant features (microaneurysms, hemorrhages, exudates) that distinguish DR severity levels.
+2. Apply transfer learning to overcome the constraint of a limited, imbalanced medical imaging dataset.
+3. Address class imbalance so the model doesn't under-predict rare but clinically critical severe/proliferative cases.
+4. Evaluate the model using metrics appropriate for its ordinal, imbalanced, medical nature (quadratic weighted kappa) rather than relying on accuracy alone.
+5. Deploy the trained model behind a simple web interface, demonstrating a realistic end-to-end screening-assistance workflow.
