@@ -58,16 +58,45 @@ Optionally run `00_expand_dataset.ipynb` first to produce `class_split3.zip`
 defaults to the original `class_split2.zip`. Either way, run it in Colab
 (GPU runtime) to reproduce and fill in the results table below.
 
-| Approach | Dataset | Test accuracy | Test QWK |
+| Approach | Dataset |
 |---|---|---|---|
-| EfficientNetB0 (single, baseline) | class_split2 (APTOS only) | 0.81 | — |
-| EfficientNetB3 (single, TTA) | class_split2 | _run notebook_ | _run notebook_ |
-| ConvNeXtTiny (single, TTA) | class_split2 | _run notebook_ | _run notebook_ |
-| Simple average ensemble | class_split2 | _run notebook_ | _run notebook_ |
-| QWK-optimized weighted ensemble | class_split2 | _run notebook_ | _run notebook_ |
-| Stacked meta-learner ensemble | class_split2 | _run notebook_ | _run notebook_ |
-| Best single model (retrained) | class_split3 (+ EyePACS) | _run notebook_ | _run notebook_ |
-| Best ensemble strategy (retrained) | class_split3 (+ EyePACS) | _run notebook_ | _run notebook_ |
+| EfficientNetB0 (single, baseline) | class_split2 (APTOS only) |
+| EfficientNetB3 (single, TTA) | class_split2 |
+| ConvNeXtTiny (single, TTA) | class_split2 |
+| Simple average ensemble | class_split2 |
+| QWK-optimized weighted ensemble | class_split2 |
+| Stacked meta-learner ensemble | class_split2 | 
+| Best single model (retrained) | class_split3 (+ EyePACS) | 
+| Best ensemble strategy (retrained) | class_split3 (+ EyePACS) | 
+
+| Backbone | Best val accuracy | Test accuracy | Test QWK |
+|---|---|---|---|
+| **EfficientNetB0 + class weights + AdamW** | **0.795** | **0.815** | **0.890** |
+| EfficientNetB3 | 0.792 | 0.804 | 0.704 |
+| EfficientNetB0 + AdamW | 0.792 | — | — |
+| EfficientNetB0 (baseline) | 0.781 | — | — |
+| EfficientNetB0 (tuned) | 0.781 | — | — |
+| EfficientNetB0 + class weights | 0.771 | — | — |
+| EfficientNetB4 | 0.738 | — | — |
+| EfficientNetB2 | 0.697 | — | — |
+| ConvNeXtTiny | 0.686 | — | — |
+| EfficientNetV2S | 0.675 | — | — |
+
+All runs on `class_split2` (APTOS 2019), identical stratified split
+(`random_state=1337`) and evaluation protocol.
+
+### Baseline results (EfficientNetB0, 367 test images)
+
+| Metric | Value |
+|---|---|
+| Five-class accuracy | 0.815 |
+| Quadratic weighted kappa | 0.890 |
+| Any-DR accuracy (0 vs 1–4) | 0.973 (sensitivity 0.973) |
+| Referable-DR accuracy (0–1 vs 2–4) | 0.943 (sensitivity 0.906, specificity 0.968) |
+
+Per-class F1: No DR 0.97 · Mild 0.69 · Moderate 0.76 · Severe 0.28 ·
+Proliferative 0.49. Severe is the clear failure mode — see the data
+discussion above.
 
 ## App setup
 
